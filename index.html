@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Pillu ❤️ | Our 1 Year Anniversary</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #0a060d;
+            --card-bg: rgba(22, 14, 28, 0.75);
+            --accent-gold: #e5c158;
+            --accent-rose: #e8889d;
+            --accent-soft: #f4c2c2;
+            --text-light: #f7f1f5;
+            --text-muted: #b3a4b5;
+            --border-glow: rgba(232, 136, 157, 0.25);
+            --font-serif: 'Cinzel', serif;
+            --font-cursive: 'Alex Brush', cursive;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Background Particle Canvas */
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Main Container */
+        .app-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 15px 100px;
+            flex: 1;
+        }
+
+        /* Top Header Navigation Branding */
+        .top-brand {
+            text-align: center;
+            padding: 25px 10px 15px;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .top-brand .tagline {
+            font-family: var(--font-cursive);
+            font-size: 2.2rem;
+            color: var(--accent-rose);
+            text-shadow: 0 0 10px rgba(232, 136, 157, 0.4);
+        }
+
+        .top-brand h1 {
+            font-family: var(--font-serif);
+            font-size: 2.4rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #fff 30%, var(--accent-rose) 70%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: -5px;
+        }
+
+        /* Floating Audio Bar */
+        .audio-container {
+            background: rgba(22, 14, 28, 0.85);
+            border: 1px solid var(--border-glow);
+            backdrop-filter: blur(15px);
+            border-radius: 50px;
+            padding: 10px 20px;
+            margin: 15px auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 480px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .music-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .disc-icon {
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .music-text p {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .music-text span {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, var(--accent-rose), #c0392b);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 12px rgba(232, 136, 157, 0.5);
+            transition: transform 0.2s;
+        }
+
+        .play-btn:active { transform: scale(0.92); }
+
+        /* Multi-Page Navigation Bar (Fixed Bottom on Mobile, Top Tabbed View) */
+        .nav-tabs {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(15, 9, 20, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 8px 6px;
+            margin-bottom: 25px;
+            position: sticky;
+            top: 15px;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+        }
+
+        .nav-tab {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-tab i { font-size: 0.9rem; }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, rgba(232, 136, 157, 0.3), rgba(229, 193, 88, 0.2));
+            color: #fff;
+            border: 1px solid var(--accent-rose);
+            box-shadow: 0 0 15px rgba(232, 136, 157, 0.3);
+        }
+
+        /* Page Content Views */
+        .page-content {
+            display: none;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card Stylings */
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 30px 24px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header-title {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .card-header-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-rose), transparent);
+        }
+
+        /* PAGE 1: HOME / LANDING */
+        .hero-banner {
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        .hero-img-box {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-rose));
+            box-shadow: 0 0 35px rgba(232, 136, 157, 0.4);
+        }
+
+        .hero-img-box img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 25px 0 10px;
+        }
+
+        .timer-unit {
+            background: rgba(10, 6, 13, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 12px 5px;
+            text-align: center;
+        }
+
+        .timer-unit .num {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-rose);
+        }
+
+        .timer-unit .lbl {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* PAGE 2: OUR STORY / LOVE LETTER */
+        .letter-body {
+            font-size: 1.02rem;
+            line-height: 1.9;
+            color: #ece2eb;
+            font-weight: 300;
+            white-space: pre-line;
+        }
+
+        .letter-highlight {
+            color: var(--accent-soft);
+            font-weight: 500;
+            background: rgba(232, 136, 157, 0.1);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .letter-signature {
+            margin-top: 30px;
+            text-align: right;
+            font-family: var(--font-cursive);
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+        }
+
+        /* PAGE 3: MEMORY GALLERY */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .gallery-card {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            aspect-ratio: 4/5;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            border-color: var(--accent-rose);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 15px 12px;
+            background: linear-gradient(to top, rgba(10, 6, 13, 0.95), transparent);
+            color: #fff;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        /* PAGE 4: INTERACTIVE TIMELINE */
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px dashed rgba(232, 136, 157, 0.3);
+            margin: 10px 0 10px 10px;
+        }
+
+        .tl-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 20px;
+        }
+
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            left: -27px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-rose);
+            box-shadow: 0 0 10px var(--accent-rose);
+        }
+
+        .tl-date {
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+            letter-spacing: 1px;
+
+        }
+
+        .tl-title {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin: 3px 0 6px;
+        }
+
+        .tl-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* PAGE 5: DIGITAL ENVELOPES ("OPEN WHEN...") */
+        .envelopes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .env-card {
+            background: rgba(30, 20, 38, 0.7);
+            border: 1px dashed var(--accent-rose);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .env-card:hover {
+            background: rgba(232, 136, 157, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .env-card i {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .env-title {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        /* PAGE 6: REASONS WHY I LOVE YOU */
+        .reasons-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .reason-item {
+            background: rgba(10, 6, 13, 0.5);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 14px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.92rem;
+        }
+
+        .reason-num {
+            background: linear-gradient(135deg, var(--accent-rose), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Modal Popup for Letters / Images */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-box {
+            background: #160e1c;
+            border: 1px solid var(--accent-rose);
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            padding: 30px 25px;
+            position: relative;
+            box-shadow: 0 0 40px rgba(232, 136, 157, 0.3);
+            text-align: center;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 18px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 600px) {
+            .nav-tabs {
+                overflow-x: auto;
+                justify-content: flex-start;
+                padding: 6px;
+            }
+            .nav-tab {
+                white-space: nowrap;
+                font-size: 0.72rem;
+                padding: 7px 12px;
+            }
+            .top-brand h1 { font-size: 1.8rem; }
+            .top-brand .tagline { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Star / Heart Canvas -->
+    <canvas id="canvas-bg"></canvas>
+
+    <div class="app-wrapper">
+
+        <!-- Top Header Branding -->
+        <div class="top-brand">
+            <div class="tagline">Forever & Always</div>
+            <h1>Pillu ❤️🧿</h1>
+        </div>
+
+        <!-- Audio Player Bar -->
+        <div class="audio-container">
+            <div class="music-info">
+                <i class="fa-solid fa-compact-disc disc-icon"></i>
+                <div class="music-text">
+                    <p>Ishq De Faniyar</p>
+                    <span>Jyotica Tangri • Our Track</span>
+                </div>
+            </div>
+            <button class="play-btn" id="audioToggle">
+                <i class="fa-solid fa-play" id="playIcon"></i>
+            </button>
+            <audio id="bgSong" loop>
+                <source src="song.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <!-- Tabbed Multi-Page Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" onclick="switchPage('home')"><i class="fa-solid fa-house"></i> Home</button>
+            <button class="nav-tab" onclick="switchPage('letter')"><i class="fa-solid fa-heart"></i> Letter</button>
+            <button class="nav-tab" onclick="switchPage('gallery')"><i class="fa-solid fa-images"></i> Gallery</button>
+            <button class="nav-tab" onclick="switchPage('timeline')"><i class="fa-solid fa-clock-rotate-left"></i> Timeline</button>
+            <button class="nav-tab" onclick="switchPage('notes')"><i class="fa-solid fa-envelope"></i> Open When</button>
+            <button class="nav-tab" onclick="switchPage('reasons')"><i class="fa-solid fa-star"></i> 10 Reasons</button>
+        </nav>
+
+        <!-- ================= PAGE 1: HOME ================= -->
+        <div id="page-home" class="page-content active">
+            <div class="glass-card hero-banner">
+                <div class="hero-img-box">
+                    <img src="photo1.jpg" alt="Her Eyes">
+                </div>
+                <h2 style="font-family: var(--font-serif); font-size: 1.6rem; color: #fff; margin-bottom: 5px;">1 Year Together</h2>
+                <p style="color: var(--accent-rose); font-size: 0.9rem;">Counting every second of my happiness with you</p>
+
+                <!-- Dynamic Countdown Counter -->
+                <div class="countdown-grid">
+                    <div class="timer-unit"><div class="num" id="d-days">365</div><div class="lbl">Days</div></div>
+                    <div class="timer-unit"><div class="num" id="d-hours">00</div><div class="lbl">Hours</div></div>
+                    <div class="timer-unit"><div class="num" id="d-mins">00</div><div class="lbl">Mins</div></div>
+                    <div class="timer-unit"><div class="num" id="d-secs">00</div><div class="lbl">Secs</div></div>
+                </div>
+            </div>
+
+            <div class="glass-card" style="text-align: center;">
+                <h3 class="card-header-title">A Little Note For You</h3>
+                <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.8;">
+                    I built this custom sanctuary dedicated entirely to us. Every single line of code here was written over 20 hours of thought and effort just to make you smile, lift your spirits, and remind you how deeply loved you are.
+                </p>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 2: LOVE LETTER ================= -->
+        <div id="page-letter" class="page-content">
+            <div class="glass-card">
+                <h2 class="card-header-title">My Heart On Paper</h2>
+                <div class="letter-body">
+                    Mera pyaara pillu,
+
+                    It'll be an year to us very soon. This was one of my plans to do on our anniversary, but since you're feeling a bit low right now and I kinda feel that you're feeling unloved by everyone, <span class="letter-highlight">I just wanted to make this little effort to make up to your mood.</span> I really want you to know that I really love you.
+
+                    It took me 20 hours to write this code. I wish I could do something more than this which I'll definitely do on our anniversary to make it a special one. I really wished to be there with you on our first anniversary, but nvm.
+
+                    Whatever happens, whatever life throws at my face, I'm gonna take it because I know <span class="letter-highlight">you're with me</span>. You're my life, my world, my strength, and my everything. I take you over everything and everyone. 
+
+                    When I say I love you more than anything and everything, I mean it. You're my sweet little kid. Whenever I look at you, I just know one thing—that I can never stop loving you... You're all I have. All my life is yours, and every decision I make is for us. 
+
+                    I would request you to let me take care of you for the rest of my life.
+
+                    <span class="letter-highlight" style="display: block; text-align: center; font-
